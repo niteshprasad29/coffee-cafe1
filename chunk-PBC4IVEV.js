@@ -1,0 +1,1 @@
+import{L as o,ea as t}from"./chunk-26IYRY7V.js";var i=class e{constructor(){this.isLoggedIn=t(!1)}login(){this.isLoggedIn.set(!0)}logout(){this.isLoggedIn.set(!1)}static{this.\u0275fac=function(n){return new(n||e)}}static{this.\u0275prov=o({token:e,factory:e.\u0275fac,providedIn:"root"})}};export{i as a};
