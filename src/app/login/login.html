@@ -1,0 +1,46 @@
+<div class="auth-wrapper">
+  <div class="login-card">
+    
+    <div class="login-image"></div>
+    
+    <div class="login-form-area">
+      <h2 class="brand-logo">The Coffee Bean</h2>
+      
+      <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="insta-form">
+        <div class="input-group">
+          <input type="text" 
+                 name="email" 
+                 [(ngModel)]="loginData.email" 
+                 placeholder="Phone number, username, or email" 
+                 required>
+        </div>
+
+        <div class="input-group">
+          <input type="password" 
+                 name="password" 
+                 [(ngModel)]="loginData.password" 
+                 placeholder="Password" 
+                 required>
+        </div>
+
+        <button type="submit" class="auth-btn" [disabled]="!loginData.email || !loginData.password">
+          Log In
+        </button>
+      </form>
+
+      <div class="divider">
+        <div class="line"></div>
+        <span>OR</span>
+        <div class="line"></div>
+      </div>
+
+      <button class="google-btn" (click)="loginWithGoogle()">
+        <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google" class="google-icon">
+        Log in with Google
+      </button>
+
+      <a href="#" class="forgot-password">Forgot password?</a>
+    </div>
+    
+  </div>
+</div>

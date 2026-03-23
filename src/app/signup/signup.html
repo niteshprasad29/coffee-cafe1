@@ -1,0 +1,51 @@
+
+
+
+<div class="auth-wrapper">
+  <div class="signup-card">
+    
+    <div class="signup-image"></div>
+    
+    <div class="signup-form-area">
+      <h2 class="brand-logo">The Coffee Bean</h2>
+      <p class="subtitle">Sign up to get exclusive coffee blends and discounts.</p>
+      
+      <form (ngSubmit)="onSignup()" #signupForm="ngForm" class="insta-form">
+        <div class="input-group">
+          <input type="email" name="email" [(ngModel)]="signupData.email" placeholder="Email address" required>
+        </div>
+
+        <div class="input-group">
+          <input type="text" name="fullName" [(ngModel)]="signupData.fullName" placeholder="Full Name" required>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="password" [(ngModel)]="signupData.password" placeholder="Create a Password" required>
+        </div>
+
+        <button type="submit" class="auth-btn" [disabled]="!signupData.email || !signupData.password || !signupData.fullName">
+          Sign Up
+        </button>
+      </form>
+
+      <div class="divider">
+        <div class="line"></div>
+        <span>OR</span>
+        <div class="line"></div>
+      </div>
+
+      <div class="social-login">
+        <button type="button" class="google-btn">
+          
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google icon" style="width: 18px; margin-right: 10px;">
+          Sign up with Google
+        </button>
+      </div>
+
+      <div class="switch-page">
+        <p>Already have an account? <a routerLink="/login">Log in</a></p>
+      </div>
+
+    </div>
+  </div>
+</div>

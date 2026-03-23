@@ -1,0 +1,127 @@
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #fafafa; /* Instagram's classic light gray background */
+}
+
+.login-card {
+  display: flex;
+  background: white;
+  width: 900px;
+  border-radius: 4px;
+  border: 1px solid #dbdbdb;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.login-image {
+  flex: 1;
+  background: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1961') center/cover;
+}
+
+.login-form-area { 
+  flex: 1; 
+  padding: 60px 50px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.brand-logo { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 2.5rem; 
+  margin-bottom: 35px; 
+  color: #262626;
+}
+
+.insta-form {
+  width: 100%;
+}
+
+.input-group { 
+  margin-bottom: 8px; 
+  width: 100%; 
+}
+
+input { 
+  width: 100%; 
+  padding: 10px 8px; 
+  background: #fafafa;
+  border: 1px solid #dbdbdb; 
+  border-radius: 3px; 
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: #a8a8a8;
+}
+
+.auth-btn { 
+  width: 100%; 
+  background: #0095f6; /* Instagram Blue */
+  color: white; 
+  border: none; 
+  padding: 8px; 
+  border-radius: 8px; 
+  font-weight: 600; 
+  cursor: pointer; 
+  margin-top: 10px; 
+  transition: 0.2s;
+}
+
+.auth-btn:disabled {
+  background-color: #7ab3ef; /* Lighter blue when empty */
+  cursor: default;
+}
+
+/* "OR" Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.divider .line {
+  flex-grow: 1;
+  height: 1px;
+  background-color: #dbdbdb;
+}
+
+.divider span {
+  margin: 0 15px;
+  color: #8e8e8e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Google Sign-in Option */
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #385185;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  font-size: 14px;
+}
+
+.google-icon {
+  width: 20px;
+  margin-right: 8px;
+}
+
+.forgot-password {
+  margin-top: 20px;
+  color: #00376b;
+  font-size: 12px;
+  text-decoration: none;
+}

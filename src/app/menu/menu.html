@@ -1,0 +1,23 @@
+<div class="menu-container">
+  <h2 class="menu-title">Our Menu</h2>
+  
+  <div class="menu-grid">
+    <div class="menu-card" *ngFor="let coffee of coffees">
+      
+      <div class="image-wrapper">
+        <img [src]="coffee.image" [alt]="coffee.name" class="menu-image">
+      </div>
+      
+      <div class="menu-info">
+        <h3>{{ coffee.name | uppercase }}</h3>
+        <p>{{ coffee.description }}</p>
+        <p class="price">{{ coffee.price | currency:'INR' }}</p>
+        
+        <button class="add-to-tray-btn" (click)="addToCart(coffee)">
+          Add to Cart
+        </button>
+      </div>
+      
+    </div>
+  </div>
+</div>

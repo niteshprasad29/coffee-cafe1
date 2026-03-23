@@ -1,0 +1,130 @@
+.contact-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background-color: #fdfaf6;
+  padding: 40px;
+}
+
+.contact-card {
+  display: flex; /* This creates the side-by-side layout */
+  max-width: 1000px;
+  width: 100%;
+  background: white;
+  border-radius: 25px;
+  overflow: hidden; /* Clips the brown background to the rounded corners */
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+/* Left Panel (Brown) */
+.contact-info {
+  flex: 1;
+  background-color: #3e2723;
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-info h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+}
+
+.sub-text {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-circle {
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+/* Right Panel (White Form) */
+.contact-form {
+  flex: 1.2;
+  padding: 60px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-form h2 {
+  font-family: 'Playfair Display', serif;
+  color: #3e2723;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-fields input, .form-fields textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #fdfdfd;
+  font-size: 1rem;
+  outline: none;
+}
+
+.form-fields input:focus, .form-fields textarea:focus {
+  border-color: #e65100;
+}
+
+.send-btn {
+  background-color: #fbcabd; /* The soft peach color from your reference */
+  color: #3e2723;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.send-btn:hover {
+  background-color: #f8b1a0;
+  transform: translateY(-2px);
+}
+
+/* Responsive: Stack them on top of each other on mobile */
+@media (max-width: 768px) {
+  .contact-card {
+    flex-direction: column;
+  }
+  .contact-info, .contact-form {
+    padding: 40px;
+  }
+}

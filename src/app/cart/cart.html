@@ -1,0 +1,47 @@
+<div class="cart-page-container" style="padding: 80px 10%; background-color: #fdfaf6; min-height: 90vh;">
+  <h1 style="font-family: 'Playfair Display'; color: #3e2723; border-bottom: 2px solid #3e2723; padding-bottom: 10px;">
+    Your Coffee Tray ☕
+  </h1>
+
+  <div *ngIf="cartItems.length === 0" style="text-align: center; margin-top: 50px;">
+    <p style="font-size: 1.2rem; color: #757575;">Your tray is empty. Go grab some caffeine!</p>
+    <a routerLink="/menu" style="display: inline-block; margin-top: 20px; padding: 12px 25px; background: #e65100; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Back to Menu</a>
+  </div>
+
+  <div *ngIf="cartItems.length > 0" style="margin-top: 30px;">
+    <div *ngFor="let item of cartItems" style="display: flex; justify-content: space-between; align-items: center; background: white; padding: 20px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
+      
+      <div style="display: flex; align-items: center; gap: 20px; flex: 1;">
+        <img [src]="item.image" style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px;" [alt]="item.name">
+        <div>
+          <h3 style="margin: 0; color: #3e2723; font-size: 1.3rem;">{{ item.name }}</h3>
+          <p style="margin: 4px 0; color: #8e8e8e; font-size: 0.9rem;">{{ item.price | currency:'INR' }} per unit</p>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 15px; background: #f8f9fa; padding: 8px 18px; border-radius: 50px; border: 1px solid #eee;">
+        <button (click)="changeQuantity(item.name, -1)" style="border: none; background: none; font-size: 1.4rem; cursor: pointer; color: #e65100; font-weight: bold; width: 30px;">−</button>
+        <span style="font-weight: bold; font-size: 1.1rem; min-width: 20px; text-align: center;">{{ item.quantity }}</span>
+        <button (click)="changeQuantity(item.name, 1)" style="border: none; background: none; font-size: 1.4rem; cursor: pointer; color: #2e7d32; font-weight: bold; width: 30px;">+</button>
+      </div>
+
+      <div style="text-align: right; min-width: 150px;">
+        <div style="font-size: 1.3rem; font-weight: 800; color: #3e2723;">
+          {{ (item.price * item.quantity) | currency:'INR' }}
+        </div>
+        <button (click)="removeItem(item.name)" style="background: none; border: none; color: #d32f2f; cursor: pointer; font-size: 0.85rem; text-decoration: underline; margin-top: 5px; font-weight: 500;">
+          Remove item
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; padding: 30px; background: #fff; border-top: 5px solid #3e2723; text-align: right; box-shadow: 0 -5px 15px rgba(0,0,0,0.03); border-radius: 0 0 15px 15px;">
+      <h3 style="color: #757575; margin: 0; font-weight: 400;">Final Amount</h3>
+      <h2 style="color: #3e2723; font-size: 2.2rem; margin: 5px 0;">{{ getTotalPrice() | currency:'INR' }}</h2>
+      
+      <button (click)="onPlaceOrder()" style="margin-top: 20px; background: #3e2723; color: white; border: none; padding: 18px 60px; font-size: 1.1rem; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(62, 39, 35, 0.3);">
+        Place Order Now
+      </button>
+    </div>
+  </div>
+</div>
